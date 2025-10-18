@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2023 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      https://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.example.cupcake.test
 
 import androidx.activity.ComponentActivity
@@ -33,10 +18,7 @@ import org.junit.Test
 
 class CupcakeOrderScreenTest {
 
-    /**
-     * Note: To access to an empty activity, the code uses ComponentActivity instead of
-     * MainActivity.
-     */
+
     @get:Rule
     val composeTestRule = createAndroidComposeRule<ComponentActivity>()
 
@@ -48,10 +30,7 @@ class CupcakeOrderScreenTest {
         pickupOptions = listOf()
     )
 
-    /**
-     * When quantity options are provided to StartOrderScreen, the options are displayed on the
-     * screen.
-     */
+
     @Test
     fun startOrderScreen_verifyContent() {
 
@@ -69,10 +48,7 @@ class CupcakeOrderScreenTest {
         }
     }
 
-    /**
-     * When list of options and subtotal are provided to SelectOptionScreen,the options and subtotal
-     * are displayed on the screen and the next button is disabled.
-     */
+
     @Test
     fun selectOptionScreen_verifyContent() {
         // Given list of options
@@ -102,10 +78,7 @@ class CupcakeOrderScreenTest {
         composeTestRule.onNodeWithStringId(R.string.next).assertIsNotEnabled()
     }
 
-    /**
-     * When list of options and subtotal are provided to SelectOptionScreen, and one of the option
-     * is selected, then the next button is enabled.
-     */
+
     @Test
     fun selectOptionScreen_optionSelected_NextButtonEnabled() {
         // Given list of options
@@ -125,10 +98,7 @@ class CupcakeOrderScreenTest {
         composeTestRule.onNodeWithStringId(R.string.next).assertIsEnabled()
     }
 
-    /**
-     * When a OrderUiState is provided to Summary Screen, then the flavor, date and subtotal is
-     * displayed on the screen.
-     */
+
     @Test
     fun summaryScreen_verifyContentDisplay() {
         // When Summary Screen is loaded
